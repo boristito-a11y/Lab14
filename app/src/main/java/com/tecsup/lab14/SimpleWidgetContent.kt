@@ -14,8 +14,10 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
+import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
+import androidx.glance.layout.width
 import androidx.glance.text.Text
 
 class SimpleWidgetContent : GlanceAppWidget() {
@@ -39,8 +41,13 @@ class SimpleWidgetContent : GlanceAppWidget() {
             Text(text = "¿A donde quieres dirigirte?", modifier = GlanceModifier.padding(12.dp))
             Row(horizontalAlignment = Alignment.CenterHorizontally) {
                 Button(
-                    text = "Página Principal",
+                    text = "Inicio",
                     onClick = actionStartActivity<MainActivity>()
+                )
+                Spacer(modifier = GlanceModifier.width(8.dp))
+                Button(
+                    text = "Mi perfil",
+                    onClick = actionStartActivity<PerfilActivity>()
                 )
             }
         }
